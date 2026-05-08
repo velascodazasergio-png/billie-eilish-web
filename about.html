@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Saving For The Tour</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/galaxy.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body>
+  <div class="stars-layer" id="starsLayer"></div>
+  <div class="aurora-layer">
+    <div class="aurora-band aurora-band--1"></div>
+    <div class="aurora-band aurora-band--2"></div>
+  </div>
+  <canvas id="particleCanvas" class="particle-canvas"></canvas>
+  <div class="mouse-glow" id="mouseGlow"></div>
+
+  <div id="navbar-placeholder"></div>
+
+  <!-- ── HERO ── -->
+  <section class="about-hero">
+    <div class="about-hero__bg"></div>
+    <div class="about-hero__content">
+
+      <div class="about-hero__text reveal-up">
+        <p class="about-label">The Person Behind The Goal</p>
+        <h1 class="about-hero__title">
+          This is<br><span>Sergio</span><br>Velasco Daza
+        </h1>
+        <p class="about-hero__desc">
+          Web developer, graphic designer, and creative programmer. This isn't just a savings tracker —
+          it's a story about music, discipline, and the dream of standing in a crowd, hearing the songs
+          that changed everything, live.
+        </p>
+      </div>
+
+      <div class="about-hero__portrait reveal-up">
+        <div class="portrait-orb portrait-orb--1"></div>
+        <div class="portrait-orb portrait-orb--2"></div>
+        <div class="portrait-frame">
+          <img src="sergy.png" alt="Sergio Velasco Daza" />
+        </div>
+        <div class="portrait-badge">✦ Sergio Velasco Daza</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── STORY TIMELINE ── -->
+  <section class="story-section">
+    <div class="section-header reveal-up">
+      <span class="section-tag">The Story</span>
+      <h2 class="section-title">How It All <span>Began</span></h2>
+      <p class="section-sub">A journey through music, language, growth — and one powerful dream.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="tl-icon">🎵</span>
+          <h3>First Listen</h3>
+          <p>The first time "Ocean Eyes" came through the speakers, something shifted. It wasn't just a song — it was a feeling that couldn't be explained, only felt. That moment marked the beginning of everything.</p>
+        </div>
+        <div class="timeline-year"><span class="year-badge">Chapter 01</span></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year"><span class="year-badge">Chapter 02</span></div>
+        <div class="timeline-content">
+          <span class="tl-icon">🇬🇧</span>
+          <h3>Music As a Teacher</h3>
+          <p>Listening obsessively to every album became an unconventional English lesson. Lyrics were memorized before they were understood. Then slowly, the words began to make sense — and so did the language.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="tl-icon">💻</span>
+          <h3>Code Meets Creativity</h3>
+          <p>Programming became the next passion. Building things from nothing — like music built from silence — felt like the same kind of magic. Design, code, and sound started merging into one creative identity.</p>
+        </div>
+        <div class="timeline-year"><span class="year-badge">Chapter 03</span></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year"><span class="year-badge">Chapter 04</span></div>
+        <div class="timeline-content">
+          <span class="tl-icon">🌊</span>
+          <h3>The Hard Moments</h3>
+          <p>Music doesn't just play in the good times. In the difficult ones — stress, doubt, late nights — albums like "When We All Fall Asleep" and "Happier Than Ever" were constants. A quiet companion through everything.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <span class="tl-icon">🎯</span>
+          <h3>The Decision</h3>
+          <p>One day the decision was made: stop just listening and start working toward something. Save money. Buy the ticket. Stand in that crowd. Let the experience exist not just in headphones, but in real, physical space.</p>
+        </div>
+        <div class="timeline-year"><span class="year-badge">Chapter 05</span></div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year"><span class="year-badge">Chapter 06</span></div>
+        <div class="timeline-content">
+          <span class="tl-icon">✨</span>
+          <h3>Building The Dream</h3>
+          <p>This web was built with the same care as everything else: every pixel placed intentionally, every animation designed to feel like music. Because this project isn't just code — it's a commitment to the dream.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── QUOTE ── -->
+  <div class="quote-banner">
+    <div class="quote-banner__bg"></div>
+    <blockquote class="big-quote reveal-up">
+      "Music gave me language, discipline gave me direction — and this <span>dream</span> gave me both a reason to save and a reason to create."
+    </blockquote>
+    <p class="quote-attr">— Sergio Velasco Daza</p>
+  </div>
+
+  <!-- ── VALUES ── -->
+  <section class="values-section">
+    <div class="section-header reveal-up">
+      <span class="section-tag">Core Values</span>
+      <h2 class="section-title">What <span>Drives</span> This</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <span class="value-card__icon">🎨</span>
+        <h3 class="value-card__title">Creative Design</h3>
+        <p class="value-card__desc">Every interface should feel like an experience — visual, emotional, and intentional. Design is not decoration; it's communication.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-card__icon">⚡</span>
+        <h3 class="value-card__title">Technical Precision</h3>
+        <p class="value-card__desc">Clean code, organized structure, efficient logic. The invisible architecture behind every beautiful thing is where real craft lives.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-card__icon">🌊</span>
+        <h3 class="value-card__title">Emotional Depth</h3>
+        <p class="value-card__desc">The best projects feel something. Whether it's a song or a website, the goal is always to move people — not just impress them.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-card__icon">🔭</span>
+        <h3 class="value-card__title">Constant Growth</h3>
+        <p class="value-card__desc">Every project is a new level. Music taught patience with the process — you don't get good overnight, but you keep going anyway.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-card__icon">🎯</span>
+        <h3 class="value-card__title">Goal-Driven</h3>
+        <p class="value-card__desc">Dreams without structure stay dreams. This entire project is proof that mixing passion with a plan creates something real.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-card__icon">🤝</span>
+        <h3 class="value-card__title">Authenticity</h3>
+        <p class="value-card__desc">This isn't a portfolio piece built to impress — it's a real goal, a real story, and a real commitment. That's what makes it different.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SKILLS ── -->
+  <section class="skills-section">
+    <div class="section-header reveal-up">
+      <span class="section-tag">Skills</span>
+      <h2 class="section-title">The <span>Toolkit</span></h2>
+      <p class="section-sub">Built with the same tools used to build this experience.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-bar-card">
+        <div class="skill-bar-card__label">
+          <span class="skill-bar-card__name">HTML &amp; CSS</span>
+          <span class="skill-bar-card__pct">92%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="92"></div></div>
+      </div>
+      <div class="skill-bar-card">
+        <div class="skill-bar-card__label">
+          <span class="skill-bar-card__name">JavaScript</span>
+          <span class="skill-bar-card__pct">85%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-bar-card">
+        <div class="skill-bar-card__label">
+          <span class="skill-bar-card__name">UI/UX Design</span>
+          <span class="skill-bar-card__pct">88%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+      </div>
+      <div class="skill-bar-card">
+        <div class="skill-bar-card__label">
+          <span class="skill-bar-card__name">React</span>
+          <span class="skill-bar-card__pct">78%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="78"></div></div>
+      </div>
+      <div class="skill-bar-card">
+        <div class="skill-bar-card__label">
+          <span class="skill-bar-card__name">Motion &amp; Animation</span>
+          <span class="skill-bar-card__pct">90%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-bar-card">
+        <div class="skill-bar-card__label">
+          <span class="skill-bar-card__name">Graphic Design</span>
+          <span class="skill-bar-card__pct">87%</span>
+        </div>
+        <div class="skill-track"><div class="skill-fill" data-width="87"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GALLERY ROW ── -->
+  <section class="gallery-row">
+    <div class="gallery-row-grid">
+      <div class="gallery-row-item reveal-up">
+        <img src="blue.jpg" alt="" />
+      </div>
+      <div class="gallery-row-item reveal-up">
+        <img src="elio.jpg" alt="" />
+      </div>
+      <div class="gallery-row-item reveal-up">
+        <img src="4.jpg" alt="" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="about-cta">
+    <div class="cta-card reveal-up">
+      <h2>Ready to <span>Track The Dream?</span></h2>
+      <p>Every dollar logged is one step closer to that stage. Start recording your savings — and watch the goal become real.</p>
+      <div class="btn-group">
+        <a href="savings.html" class="btn btn--primary">Open Savings Tracker</a>
+        <a href="index.html"   class="btn btn--ghost">Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/savings.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>

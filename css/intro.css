@@ -1,0 +1,196 @@
+/* ═══════════════════════════════════════════
+   INTRO.CSS — Cinematic Intro Overlay
+   ═══════════════════════════════════════════ */
+
+#intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+#intro-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#intro-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.intro-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center,
+    rgba(0,229,255,0.08) 0%,
+    rgba(2,12,20,0.6) 60%,
+    rgba(2,12,20,0.95) 100%);
+  z-index: 1;
+}
+
+.intro-scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  animation: scanlineMove 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scanlineMove {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 100px; }
+}
+
+#intro-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.intro-ocean {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 200px;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.intro-wave {
+  position: absolute;
+  bottom: 0;
+  left: -50%;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    rgba(0,229,255,0.04) 40%,
+    rgba(0,229,255,0.12) 100%);
+  border-radius: 45%;
+  animation: waveRoll 8s ease-in-out infinite;
+}
+.intro-wave:nth-child(2) {
+  animation-delay: -4s;
+  opacity: 0.6;
+  animation-duration: 12s;
+}
+
+.intro-text {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  animation: fadeIn 1.5s ease both;
+}
+
+.intro-logo {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 300;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(0,229,255,0.7);
+  animation: fadeInUp 1s 0.3s both;
+}
+
+.intro-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #fff 0%, rgba(0,229,255,0.8) 50%, rgba(181,232,83,0.6) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeInUp 1s 0.5s both, textFlicker 8s 2s infinite;
+  text-shadow: none;
+}
+
+.intro-subtitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: rgba(180,220,240,0.6);
+  animation: fadeInUp 1s 0.8s both;
+}
+
+.intro-ring {
+  width: 80px;
+  height: 80px;
+  animation: fadeIn 1s 1s both;
+}
+.intro-ring svg { width: 100%; height: 100%; }
+.intro-ring circle {
+  fill: none;
+  stroke: var(--glow);
+  stroke-width: 1.5;
+  stroke-dasharray: 226;
+  stroke-dashoffset: 226;
+  animation: ringDraw 1.5s 1.2s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+@keyframes ringDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+.intro-skip {
+  position: absolute;
+  bottom: 40px;
+  right: 40px;
+  z-index: 20;
+  background: rgba(0,229,255,0.1);
+  border: 1px solid rgba(0,229,255,0.25);
+  color: rgba(0,229,255,0.8);
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.3s;
+  animation: fadeIn 1s 1.5s both;
+}
+.intro-skip:hover {
+  background: rgba(0,229,255,0.2);
+  border-color: var(--glow);
+  color: var(--glow);
+  transform: translateX(-4px);
+}
+
+.intro-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--glow), var(--billie));
+  animation: introBar 4s linear 0.5s both;
+  box-shadow: 0 0 10px var(--glow);
+}
+@keyframes introBar {
+  from { width: 0%; }
+  to   { width: 100%; }
+}

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator — Saving For The Tour</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/galaxy.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/creator.css" />
+</head>
+<body>
+  <div class="stars-layer" id="starsLayer"></div>
+  <div class="aurora-layer">
+    <div class="aurora-band aurora-band--1"></div>
+    <div class="aurora-band aurora-band--2"></div>
+  </div>
+  <canvas id="particleCanvas" class="particle-canvas"></canvas>
+  <div class="mouse-glow" id="mouseGlow"></div>
+
+  <div id="navbar-placeholder"></div>
+
+  <!-- ── HERO ── -->
+  <section class="creator-hero">
+    <div class="creator-hero__content reveal-up">
+      <div class="creator-avatar">
+        <div class="creator-avatar__ring"></div>
+        <img class="creator-avatar__img" src="4.jpg" alt="Sergio Velasco Daza" />
+      </div>
+
+      <span class="creator-hero__tag">✦ The Creator</span>
+
+      <h1 class="creator-hero__name">Sergio<br>Velasco Daza</h1>
+
+      <div class="creator-hero__roles">
+        <span class="role-pill">Web Developer</span>
+        <span class="role-pill">Graphic Designer</span>
+        <span class="role-pill">Creative Programmer</span>
+        <span class="role-pill">Motion Designer</span>
+      </div>
+
+      <p class="creator-hero__bio">
+        Building digital experiences at the intersection of code and emotion. Every project starts with a question:
+        <em>how should this feel?</em> — and then works backwards from there.
+      </p>
+
+      <div class="creator-links">
+        <a href="savings.html" class="btn btn--primary">View The Project</a>
+        <a href="about.html"   class="btn btn--ghost">Read The Story</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS ROW ── -->
+  <div class="stats-row-wrap">
+    <div class="stats-flex reveal-up">
+      <div class="stat-block">
+        <span class="stat-block__num">7</span>
+        <span class="stat-block__label">JS Modules</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-block__num">7</span>
+        <span class="stat-block__label">CSS Files</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-block__num">4</span>
+        <span class="stat-block__label">HTML Pages</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-block__num">4</span>
+        <span class="stat-block__label">Page Scripts</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-block__num">∞</span>
+        <span class="stat-block__label">Ambition</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PROJECT ANATOMY ── -->
+  <section class="anatomy-section">
+    <div class="section-header reveal-up">
+      <span class="section-tag">Project Breakdown</span>
+      <h2 class="section-title">What Was <span>Built</span></h2>
+      <p style="color:var(--muted);max-width:500px;margin:0 auto;font-size:1rem;line-height:1.7;">
+        Every module has a purpose. Every file has a responsibility. Clean architecture as a creative choice.
+      </p>
+    </div>
+
+    <div class="anatomy-grid">
+      <div class="anatomy-card">
+        <span class="anatomy-card__icon">🎬</span>
+        <p class="anatomy-card__cat">Experience</p>
+        <h3 class="anatomy-card__title">Cinematic Intro</h3>
+        <p class="anatomy-card__desc">Full-screen video overlay with particle system, animated text entrance, and auto-dismiss — sets the emotional tone before any content loads.</p>
+      </div>
+      <div class="anatomy-card">
+        <span class="anatomy-card__icon">🌊</span>
+        <p class="anatomy-card__cat">Visual System</p>
+        <h3 class="anatomy-card__title">Galaxy Background</h3>
+        <p class="anatomy-card__desc">Interactive canvas particles, aurora bands, nebula orbs, stars layer, and mouse-reactive glow. The background is alive.</p>
+      </div>
+      <div class="anatomy-card">
+        <span class="anatomy-card__icon">🎵</span>
+        <p class="anatomy-card__cat">Audio</p>
+        <h3 class="anatomy-card__title">Audio Manager</h3>
+        <p class="anatomy-card__desc">Background music with fade-in, persistent mute state across pages, and seamless continuation throughout navigation.</p>
+      </div>
+      <div class="anatomy-card">
+        <span class="anatomy-card__icon">📅</span>
+        <p class="anatomy-card__cat">Core Feature</p>
+        <h3 class="anatomy-card__title">Savings Calendar</h3>
+        <p class="anatomy-card__desc">Interactive monthly calendar where users log savings by clicking any day, with color-coded states and full localStorage persistence.</p>
+      </div>
+      <div class="anatomy-card">
+        <span class="anatomy-card__icon">📊</span>
+        <p class="anatomy-card__cat">Analytics</p>
+        <h3 class="anatomy-card__title">Smart Calculator</h3>
+        <p class="anatomy-card__desc">Automatic breakdown of required monthly, weekly, and daily savings based on goal amount and target date. Updates live.</p>
+      </div>
+      <div class="anatomy-card">
+        <span class="anatomy-card__icon">⚡</span>
+        <p class="anatomy-card__cat">Animations</p>
+        <h3 class="anatomy-card__title">Scroll Engine</h3>
+        <p class="anatomy-card__desc">IntersectionObserver-powered reveal system, parallax effects, animated counters, and smooth scroll behavior throughout.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TECH STACK ── -->
+  <section class="stack-section">
+    <div class="section-header reveal-up">
+      <span class="section-tag">Technology</span>
+      <h2 class="section-title">Built <span>With</span></h2>
+    </div>
+    <div class="stack-flex">
+      <div class="tech-chip"><span class="tech-chip__dot"></span> HTML5</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> CSS3</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> Vanilla JavaScript</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> Canvas API</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> Web Audio API</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> IntersectionObserver</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> localStorage</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> CSS Custom Properties</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> CSS Animations</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> Glassmorphism</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> Particle Systems</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> Smooth Scroll</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> Google Fonts</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> SVG Animation</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> Responsive Design</div>
+      <div class="tech-chip"><span class="tech-chip__dot"></span> Parallax Effects</div>
+    </div>
+  </section>
+
+  <!-- ── PROCESS ── -->
+  <section class="process-section">
+    <div class="section-header reveal-up">
+      <span class="section-tag">How It Was Made</span>
+      <h2 class="section-title">The <span>Process</span></h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-number">01</div>
+        <span class="step-icon">💭</span>
+        <h3>Concept</h3>
+        <p>Define the emotion first. This wasn't just a savings app — it needed to feel like the music itself: immersive, deep, cinematic.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">02</div>
+        <span class="step-icon">🎨</span>
+        <h3>Design System</h3>
+        <p>Ocean/space palette, Syne + DM Sans typography, glassmorphism components, and a coherent visual language built in CSS variables.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">03</div>
+        <span class="step-icon">⚙️</span>
+        <h3>Architecture</h3>
+        <p>Clean file separation: each JS module owns one responsibility. No spaghetti. Savings logic, animations, audio — each in its own file.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">04</div>
+        <span class="step-icon">✨</span>
+        <h3>Polish</h3>
+        <p>Every transition tuned. Every animation eased. The difference between good and premium is in the milliseconds nobody notices consciously.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GALLERY ── -->
+  <section class="gallery-asym">
+    <div class="gallery-asym-grid">
+      <div class="gallery-asym-item reveal-up">
+        <img src="1.jpg" alt="" />
+      </div>
+      <div class="gallery-asym-item gallery-asym-item--tall reveal-up">
+        <img src="2.jpg" alt="" />
+      </div>
+      <div class="gallery-asym-item reveal-up">
+        <img src="4.jpg" alt="" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FINAL ── -->
+  <section class="final-section">
+    <div class="final-card reveal-up">
+      <div class="final-quote-mark">"</div>
+      <h2>
+        This project was built with <span>the same energy</span> as every song that made it necessary.
+      </h2>
+      <p>
+        Not just a web app. Not just a savings tracker. A proof of concept — that the things you love are worth building toward.
+        That discipline and passion aren't opposites. That a dream, properly structured, becomes a plan.
+      </p>
+      <p>
+        Built for the concert. Built for the experience. Built for the moment when the lights go down and the music
+        starts and you're finally there.
+      </p>
+      <div class="final-sig">
+        Made with 🌊 by <span>Sergio Velasco Daza</span>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="js/savings.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/creator.js"></script>
+</body>
+</html>

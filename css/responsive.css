@@ -1,0 +1,137 @@
+/* ═══════════════════════════════════════════
+   RESPONSIVE.CSS — Breakpoints & Mobile
+   ═══════════════════════════════════════════ */
+
+/* ── TABLET (≤ 1024px) ── */
+@media (max-width: 1024px) {
+  section { padding: 72px 0; }
+
+  .hero-inner { flex-direction: column; text-align: center; gap: 48px; }
+  .hero-content { max-width: 100%; }
+  .hero-cta, .hero-badges { justify-content: center; }
+  .hero-visual { max-width: 500px; margin: 0 auto; width: 100%; }
+
+  .why-grid { grid-template-columns: 1fr; gap: 48px; }
+  .why-text { text-align: center; }
+  .why-text .divider { margin: 24px auto; }
+
+  .cost-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .calc-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .stats-row { flex-wrap: wrap; }
+
+  .gallery-masonry { grid-template-columns: 1fr; }
+  .gallery-col-right { grid-template-columns: repeat(2, 1fr); display: grid; gap: 24px; }
+  .gallery-full { grid-column: 1; }
+
+  /* about */
+  .about-hero__content { flex-direction: column-reverse; gap: 48px; }
+  .about-hero__text { text-align: center; max-width: 100%; }
+
+  /* creator */
+  .anatomy-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── MOBILE (≤ 768px) ── */
+@media (max-width: 768px) {
+  :root { --radius: 12px; }
+
+  section { padding: 56px 0; }
+  .container { padding: 0 16px; }
+
+  .section-title { font-size: clamp(1.6rem, 8vw, 2.5rem); }
+
+  /* Nav */
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: 0;
+    background: rgba(2,12,20,0.97);
+    backdrop-filter: blur(20px);
+    z-index: 9998;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  .nav-links.open a { font-size: 1.8rem; }
+  .hamburger { display: flex; }
+
+  /* Hero */
+  .hero-title { font-size: clamp(2.8rem, 14vw, 4rem); }
+  .hero-badges { flex-wrap: wrap; }
+
+  /* Costs */
+  .cost-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+  /* Calc */
+  .calc-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .formula-text { flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+  .formula-op { display: none; }
+
+  /* Stats */
+  .stats-row { gap: 12px; }
+  .stat-card { flex: 1 1 calc(50% - 8px); }
+
+  /* Quick add */
+  .savings-input-row { flex-direction: column; }
+
+  /* Calendar */
+  .cal-day { min-height: 50px; font-size: 0.75rem; }
+
+  /* Timeline */
+  .timeline::before { left: 20px; }
+  .timeline-item { grid-template-columns: 40px 1fr; gap: 16px; }
+  .timeline-year { display: none; }
+  .timeline-dot { left: 20px; }
+
+  /* Values */
+  .values-grid { grid-template-columns: 1fr; }
+
+  /* Anatomy */
+  .anatomy-grid { grid-template-columns: 1fr; }
+
+  /* Navbar footer */
+  .footer-grid { grid-template-columns: 1fr; text-align: center; }
+  .footer-socials { justify-content: center; }
+  .footer-brand { align-items: center; }
+
+  /* Process */
+  .process-steps { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+  /* Gallery */
+  .gallery-asym-grid { grid-template-columns: 1fr; }
+  .gallery-asym-item--tall { height: 280px; }
+
+  /* Creator hero */
+  .creator-hero__roles { flex-wrap: wrap; justify-content: center; }
+
+  /* Skills */
+  .skills-grid { grid-template-columns: 1fr; }
+
+  /* Milestones */
+  .milestones-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Cursor off on mobile */
+  .cursor-dot, .cursor-ring { display: none; }
+
+  /* Goal header */
+  .goal-main { flex-direction: column; gap: 24px; align-items: center; text-align: center; }
+  .goal-edit-row { justify-content: center; }
+
+  /* Intro */
+  .intro-title { font-size: clamp(2.5rem, 12vw, 4rem); }
+}
+
+/* ── SMALL MOBILE (≤ 480px) ── */
+@media (max-width: 480px) {
+  .cost-grid  { grid-template-columns: 1fr; }
+  .calc-grid  { grid-template-columns: 1fr; }
+  .btn-group  { flex-direction: column; }
+  .process-steps { grid-template-columns: 1fr; }
+  .milestones-grid { grid-template-columns: 1fr; }
+  .stats-row { flex-direction: column; }
+  .stat-card { flex: 1 1 100%; }
+}

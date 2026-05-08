@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Savings Tracker — Saving For The Tour</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/galaxy.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/savings.css">
+</head>
+<body>
+
+<canvas id="global-canvas"></canvas>
+<div id="mouse-glow"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<div class="aurora">
+  <div class="aurora-band aurora-1"></div>
+  <div class="aurora-band aurora-2"></div>
+</div>
+
+<audio id="bg-audio" loop preload="auto" style="display:none">
+  <source src="cancion_ilomilo.mp3" type="audio/mpeg">
+</audio>
+
+<div id="navbar-placeholder"></div>
+
+<!-- ══ PAGE HERO ══ -->
+<section class="page-hero">
+  <div class="nebula-bg">
+    <div class="orb-1 nebula-orb"></div>
+    <div class="orb-2 nebula-orb"></div>
+  </div>
+  <div class="container page-hero-inner">
+    <p class="eyebrow" data-reveal>Financial Dashboard</p>
+    <h1 class="page-title" data-reveal>Savings<br><span class="text-glow">Tracker</span></h1>
+    <p class="page-sub" data-reveal>Every dollar logged. Every step forward celebrated.</p>
+    <div class="hero-cta mt-32" data-reveal style="justify-content:center;">
+      <a href="index.html" class="btn btn-ghost">&#8592; Home</a>
+      <a href="about.html" class="btn btn-ghost">My Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GOAL HEADER ══ -->
+<section id="goals" class="goal-section">
+  <div class="container">
+    <div class="goal-header glass" data-reveal>
+      <div class="goal-main">
+        <div class="goal-amount-block">
+          <div class="eyebrow mb-8">Total Saved</div>
+          <div class="goal-big-num" id="total-saved">$0.00</div>
+        </div>
+
+        <div class="goal-ring-block">
+          <svg viewBox="0 0 140 140" width="140" height="140">
+            <circle cx="70" cy="70" r="58" fill="none" stroke="rgba(0,229,255,0.08)" stroke-width="10"/>
+            <circle cx="70" cy="70" r="58" fill="none" stroke="url(#mainGrad)" stroke-width="10"
+              stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="364.4"
+              id="main-ring" transform="rotate(-90 70 70)"
+              style="transition: stroke-dashoffset 2s cubic-bezier(0.16,1,0.3,1)"/>
+            <defs>
+              <linearGradient id="mainGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%"   stop-color="#00e5ff"/>
+                <stop offset="100%" stop-color="#b5e853"/>
+              </linearGradient>
+            </defs>
+            <text x="70" y="63" text-anchor="middle" fill="#e8f4f8" font-family="Syne" font-weight="800" font-size="20" id="ring-pct">0%</text>
+            <text x="70" y="80" text-anchor="middle" fill="rgba(180,220,240,0.5)" font-family="DM Sans" font-size="10">of goal</text>
+          </svg>
+        </div>
+
+        <div class="goal-right">
+          <div class="goal-edit-row">
+            <div>
+              <div class="eyebrow mb-8">Goal</div>
+              <div class="goal-edit-val">
+                <span id="goal-display">$3,000</span>
+                <button class="edit-icon-btn" id="edit-goal-btn" title="Edit goal">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div>
+              <div class="eyebrow mb-8">Remaining</div>
+              <div class="goal-rem" id="goal-remaining">$3,000</div>
+            </div>
+          </div>
+
+          <div id="edit-goal-form" class="edit-form" style="display:none">
+            <input type="number" id="goal-input" class="cal-input" placeholder="New goal amount ($)" min="1">
+            <input type="date"   id="target-date-input" class="cal-input" placeholder="Target date">
+            <div class="flex" style="gap:8px;margin-top:8px;">
+              <button class="btn btn-primary" id="save-goal-btn"   style="padding:8px 16px;font-size:0.82rem;">Save</button>
+              <button class="btn btn-ghost"   id="cancel-goal-btn" style="padding:8px 16px;font-size:0.82rem;">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-bar" style="margin:24px 0 8px;height:6px;">
+        <div class="progress-fill" id="main-bar" style="height:6px;"></div>
+      </div>
+
+      <div class="goal-milestones" id="milestones-row"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ QUICK ADD ══ -->
+<section id="quick-add" class="quick-add-section">
+  <div class="container">
+    <div class="quick-add-card" data-reveal>
+      <div class="quick-add-title">✦ Log a Saving</div>
+      <div class="savings-input-row">
+        <div class="input-group">
+          <label class="input-label">Amount</label>
+          <input type="number" id="quick-amount" class="cal-input" placeholder="$0.00" min="0.01" step="0.01" />
+        </div>
+        <div class="input-group">
+          <label class="input-label">Note</label>
+          <input type="text" id="quick-note" class="cal-input" placeholder="What did you save from?" />
+        </div>
+        <div class="input-group">
+          <label class="input-label">Date</label>
+          <input type="date" id="quick-date" class="cal-input" />
+        </div>
+        <button class="add-btn" id="quick-add-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add
+        </button>
+      </div>
+      <div id="quick-feedback" class="feedback-msg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CALCULATOR ══ -->
+<section id="calculator" class="calc-section">
+  <div class="nebula-bg"><div class="orb-3 nebula-orb"></div></div>
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow" data-reveal>Auto Calculator</p>
+      <h2 class="section-title mt-8" data-reveal>How Much to Save</h2>
+    </div>
+
+    <div class="calc-grid stagger" data-reveal>
+      <div class="calc-card glass">
+        <div class="calc-icon">📅</div>
+        <div class="calc-label">Monthly</div>
+        <div class="calc-val" id="calc-monthly">$250.00</div>
+        <div class="calc-sub text-muted">per month</div>
+      </div>
+      <div class="calc-card glass">
+        <div class="calc-icon">📆</div>
+        <div class="calc-label">Weekly</div>
+        <div class="calc-val" id="calc-weekly">$57.69</div>
+        <div class="calc-sub text-muted">per week</div>
+      </div>
+      <div class="calc-card glass">
+        <div class="calc-icon">☀️</div>
+        <div class="calc-label">Daily</div>
+        <div class="calc-val" id="calc-daily">$8.22</div>
+        <div class="calc-sub text-muted">per day</div>
+      </div>
+      <div class="calc-card glass">
+        <div class="calc-icon">📍</div>
+        <div class="calc-label">Days Left</div>
+        <div class="calc-val" id="calc-days">365</div>
+        <div class="calc-sub text-muted">to target date</div>
+      </div>
+    </div>
+
+    <div class="calc-formula glass mt-32" data-reveal>
+      <div class="formula-text">
+        <span class="formula-part"><span id="f-goal" class="text-glow">$3,000</span> remaining</span>
+        <span class="formula-op">÷</span>
+        <span class="formula-part"><span id="f-months" class="text-billie">12</span> months</span>
+        <span class="formula-op">=</span>
+        <span class="formula-result" id="f-result">$250<span class="formula-small">/month</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CALENDAR ══ -->
+<section id="calendar" class="calendar-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow" data-reveal>Interactive Calendar</p>
+      <h2 class="section-title mt-8" data-reveal>Track Daily Savings</h2>
+      <p class="section-sub mt-16" data-reveal>Click any day to log a saving. Your progress is saved automatically.</p>
+    </div>
+    <div id="savings-calendar"></div>
+  </div>
+</section>
+
+<!-- ══ STATS ══ -->
+<section id="stats" class="stats-section">
+  <div class="nebula-bg"><div class="orb-2 nebula-orb"></div></div>
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="eyebrow" data-reveal>Statistics</p>
+      <h2 class="section-title mt-8" data-reveal>Your Progress</h2>
+    </div>
+
+    <div class="stats-row stagger" data-reveal>
+      <div class="stat-card glass">
+        <div class="stat-icon">🗓️</div>
+        <div class="stat-val"   id="stat-streak">0</div>
+        <div class="stat-label">Day Streak</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-icon">📊</div>
+        <div class="stat-val"   id="stat-entries">0</div>
+        <div class="stat-label">Total Entries</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-icon">💰</div>
+        <div class="stat-val"   id="stat-avg">$0</div>
+        <div class="stat-label">Avg per Entry</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-val"   id="stat-best">$0</div>
+        <div class="stat-label">Best Day</div>
+      </div>
+      <div class="stat-card glass">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-val"   id="stat-next-milestone">25%</div>
+        <div class="stat-label">Next Milestone</div>
+      </div>
+    </div>
+
+    <div class="milestones-grid stagger mt-48" data-reveal id="milestone-grid"></div>
+
+    <div class="recent-entries mt-48" data-reveal>
+      <h3 class="mb-24">Recent Entries</h3>
+      <div id="entries-list"  class="entries-list"></div>
+      <div id="no-entries"    style="display:none;">
+        <div class="no-entries-icon">🌊</div>
+        <p>No savings yet. Log your first one above!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/audio.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/savings.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/app.js"></script>
+<script src="js/savings-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saving For The Tour — Billie Eilish Experience</title>
+  <meta name="description" content="A personal savings journey inspired by Billie Eilish. Track your goal, stay disciplined, reach the stage.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/galaxy.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<!-- ══ CINEMATIC INTRO OVERLAY ══ -->
+<div id="intro-overlay">
+  <video id="intro-video" autoplay muted playsinline loop preload="auto">
+    <source src="billie_video.mp4" type="video/mp4">
+  </video>
+  <div class="intro-gradient"></div>
+  <div class="intro-scanlines"></div>
+  <canvas id="intro-canvas"></canvas>
+  <div class="intro-ocean">
+    <div class="intro-wave"></div>
+    <div class="intro-wave"></div>
+  </div>
+  <div class="intro-text">
+    <div class="intro-logo">Sergio Velasco Daza presents</div>
+    <h1 class="intro-title">Saving For<br>The Tour</h1>
+    <p class="intro-subtitle">A Billie Eilish Experience · Financial Journey · 2025</p>
+    <div class="intro-ring">
+      <svg viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="36"/>
+      </svg>
+    </div>
+  </div>
+  <button class="intro-skip">Skip intro ›</button>
+  <div class="intro-progress"></div>
+</div>
+
+<!-- ══ GLOBAL ══ -->
+<canvas id="global-canvas"></canvas>
+<div id="mouse-glow"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<div class="aurora">
+  <div class="aurora-band aurora-1"></div>
+  <div class="aurora-band aurora-2"></div>
+  <div class="aurora-band aurora-3"></div>
+</div>
+
+<audio id="bg-audio" loop preload="auto" style="display:none">
+  <source src="cancion_ilomilo.mp3" type="audio/mpeg">
+</audio>
+
+<div id="navbar-placeholder"></div>
+
+<!-- ══ HERO ══ -->
+<section id="hero" class="hero-section">
+  <div class="hero-cosmos">
+    <div class="hero-grid"></div>
+    <div class="hero-glow-left"></div>
+    <div class="hero-glow-right"></div>
+  </div>
+  <div class="stars-layer" id="hero-stars"></div>
+
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <div class="eyebrow" data-reveal>🌊 A personal financial journey</div>
+
+      <h1 class="hero-title mt-16" data-reveal>
+        <span class="hero-title-main glow-text">Saving For</span><br>
+        <span class="hero-title-accent">The Tour</span>
+      </h1>
+
+      <p class="hero-lead mt-24" data-reveal>
+        Billie Eilish didn't just make music.<br>She gave a reason to <em>dream bigger</em>.
+      </p>
+
+      <div class="hero-badges mt-32 stagger" data-reveal>
+        <div class="hero-badge glass">
+          <span class="badge-icon">🎯</span>
+          <span>Goal: <strong class="text-glow">$3,000</strong></span>
+        </div>
+        <div class="hero-badge glass">
+          <span class="badge-icon">📅</span>
+          <span>12 months</span>
+        </div>
+        <div class="hero-badge glass">
+          <span class="badge-icon">🎫</span>
+          <span>Front Row Dream</span>
+        </div>
+      </div>
+
+      <div class="hero-cta mt-48" data-reveal>
+        <a href="savings.html" class="btn btn-primary">
+          <span>Start Tracking</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </a>
+        <a href="about.html" class="btn btn-ghost">My Story</a>
+      </div>
+    </div>
+
+    <div class="hero-visual" data-reveal="right">
+      <div class="hero-image-frame tilt-card">
+        <div class="cinematic-img" style="height:480px;">
+          <img src="blue.jpg" alt="Billie Eilish" loading="eager">
+        </div>
+        <div class="hero-img-glow"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" data-reveal>
+    <div class="scroll-line"></div>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- ══ QUOTE ══ -->
+<div class="section-glow-divider"></div>
+
+<section id="quote-section" class="quote-section">
+  <div class="nebula-bg">
+    <div class="orb-4 nebula-orb" style="opacity:0.5;"></div>
+  </div>
+  <div class="container">
+    <div class="quote-block glass gradient-border" data-reveal="scale">
+      <div class="quote-mark">"</div>
+      <p class="quote-text" id="quote-text">Every dollar gets you closer to the stage.</p>
+      <p class="quote-sub text-muted mt-8" id="quote-sub">— Financial discipline</p>
+      <div class="quote-dots" id="quote-dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROGRESS SNAPSHOT ══ -->
+<section id="progress-snapshot">
+  <div class="nebula-bg">
+    <div class="orb-2 nebula-orb"></div>
+  </div>
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="eyebrow" data-reveal>Current Status</p>
+      <h2 class="section-title mt-8" data-reveal>The Journey</h2>
+      <p class="section-sub mt-16" data-reveal style="margin:0 auto;">Every saving matters. Every step forward counts.</p>
+    </div>
+
+    <div class="progress-main glass" data-reveal>
+      <div class="progress-header">
+        <div>
+          <div class="eyebrow">Total Saved</div>
+          <div class="progress-big-amount" id="snap-saved">$0</div>
+        </div>
+        <div class="progress-pct-ring">
+          <svg viewBox="0 0 120 120" width="120" height="120">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(0,229,255,0.1)" stroke-width="8"/>
+            <circle cx="60" cy="60" r="50" fill="none" stroke="url(#prog-grad)" stroke-width="8"
+              stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"
+              id="snap-ring" transform="rotate(-90 60 60)"/>
+            <defs>
+              <linearGradient id="prog-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%"   stop-color="#00e5ff"/>
+                <stop offset="100%" stop-color="#b5e853"/>
+              </linearGradient>
+            </defs>
+            <text x="60" y="55" text-anchor="middle" fill="#e8f4f8" font-family="Syne" font-weight="700" font-size="16" id="snap-pct-text">0%</text>
+            <text x="60" y="73" text-anchor="middle" fill="rgba(180,220,240,0.5)" font-family="DM Sans" font-size="9">complete</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="progress-bar" style="margin:24px 0 8px;">
+        <div class="progress-fill" id="snap-bar"></div>
+      </div>
+
+      <div class="progress-range">
+        <span class="text-muted">$0</span>
+        <span class="text-muted">Goal: <span id="snap-goal" class="text-glow">$3,000</span></span>
+      </div>
+
+      <div class="progress-stats stagger">
+        <div class="p-stat">
+          <span class="p-stat-val text-glow"  id="snap-monthly">$250</span>
+          <span class="p-stat-label">Monthly target</span>
+        </div>
+        <div class="p-stat">
+          <span class="p-stat-val text-billie" id="snap-weekly">$62.50</span>
+          <span class="p-stat-label">Weekly target</span>
+        </div>
+        <div class="p-stat">
+          <span class="p-stat-val" id="snap-daily">$8.22</span>
+          <span class="p-stat-label">Daily target</span>
+        </div>
+        <div class="p-stat">
+          <span class="p-stat-val" id="snap-remaining">$3,000</span>
+          <span class="p-stat-label">Remaining</span>
+        </div>
+      </div>
+
+      <div class="progress-action mt-32 text-center">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<div class="section-glow-divider"></div>
+
+<section id="gallery" class="gallery-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow" data-reveal>The Inspiration</p>
+      <h2 class="section-title mt-8" data-reveal>Billie Eilish</h2>
+      <p class="section-sub mt-16" data-reveal>The artist who made discipline feel like art.</p>
+    </div>
+
+    <div class="gallery-masonry" data-reveal>
+      <div class="gallery-item cinematic-img tilt-card" style="height:360px;" data-parallax="0.08">
+        <img src="4.jpg" alt="Billie Eilish" loading="lazy">
+        <div class="gallery-caption">
+          <span class="gallery-tag">Iconic</span>
+          <span class="gallery-text">The Artist</span>
+        </div>
+      </div>
+
+      <div class="gallery-col-right">
+        <div class="gallery-item cinematic-img tilt-card" style="height:220px;" data-parallax="0.12">
+          <img src="2.jpg" alt="Billie Eilish" loading="lazy">
+          <div class="gallery-caption">
+            <span class="gallery-tag">Performance</span>
+            <span class="gallery-text">On Stage</span>
+          </div>
+        </div>
+        <div class="gallery-item cinematic-img tilt-card mt-24" style="height:220px;" data-parallax="0.06">
+          <img src="elio.jpg" alt="Billie Eilish" loading="lazy">
+          <div class="gallery-caption">
+            <span class="gallery-tag">Music</span>
+            <span class="gallery-text">Ocean Eyes</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item gallery-full cinematic-img tilt-card" style="height:280px;" data-parallax="0.04">
+        <img src="blue.jpg" alt="Billie Eilish" loading="lazy">
+        <div class="gallery-caption">
+          <span class="gallery-tag">2025</span>
+          <span class="gallery-text">The Tour — The Dream</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY ══ -->
+<section id="why" class="why-section">
+  <div class="nebula-bg">
+    <div class="orb-1 nebula-orb" style="top:0;left:auto;right:-100px;"></div>
+    <div class="orb-3 nebula-orb"></div>
+  </div>
+  <div class="container">
+    <div class="why-grid">
+      <div class="why-text" data-reveal="left">
+        <p class="eyebrow">The Mission</p>
+        <h2 class="section-title mt-16">Why This Concert<br>Matters</h2>
+        <div class="divider mt-24"></div>
+        <p class="mt-24" style="color:var(--muted);font-weight:300;font-size:1.05rem;line-height:1.8;">
+          This isn't just about a ticket. It's about proving that discipline
+          and passion can coexist. That you can love music <em>and</em> be intentional with money.
+        </p>
+        <p class="mt-16" style="color:var(--muted);font-weight:300;font-size:1.05rem;line-height:1.8;">
+          Billie Eilish has been the soundtrack to some of the most formative moments —
+          late nights studying, early mornings coding, and everything in between.
+          Attending her tour isn't a luxury. It's a milestone.
+        </p>
+        <a href="about.html" class="btn btn-ghost mt-32">Read Full Story →</a>
+      </div>
+
+      <div class="why-cards stagger" data-reveal="right">
+        <div class="why-card glass">
+          <div class="why-card-icon">🎵</div>
+          <h3 class="why-card-title">Music as Motivation</h3>
+          <p class="text-muted" style="font-size:0.9rem;font-weight:300;">Her lyrics became a daily reminder that authenticity and discipline go hand in hand.</p>
+        </div>
+        <div class="why-card glass">
+          <div class="why-card-icon">💡</div>
+          <h3 class="why-card-title">English Through Sound</h3>
+          <p class="text-muted" style="font-size:0.9rem;font-weight:300;">Learning a language through music creates emotional memory that textbooks never can.</p>
+        </div>
+        <div class="why-card glass">
+          <div class="why-card-icon">🎯</div>
+          <h3 class="why-card-title">Financial Discipline</h3>
+          <p class="text-muted" style="font-size:0.9rem;font-weight:300;">A dream with a deadline becomes a plan. A plan with daily action becomes reality.</p>
+        </div>
+        <div class="why-card glass">
+          <div class="why-card-icon">🌊</div>
+          <h3 class="why-card-title">Personal Milestone</h3>
+          <p class="text-muted" style="font-size:0.9rem;font-weight:300;">Standing in that crowd will be proof that setting a goal and working for it actually works.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COST BREAKDOWN ══ -->
+<div class="section-glow-divider"></div>
+
+<section id="breakdown" class="breakdown-section">
+  <div class="container">
+    <div class="section-header text-center">
+      <p class="eyebrow" data-reveal>Financial Planning</p>
+      <h2 class="section-title mt-8" data-reveal>The Full Cost</h2>
+      <p class="section-sub mt-16" data-reveal style="margin:0 auto;">Every expense planned. Nothing left to chance.</p>
+    </div>
+
+    <div class="cost-grid stagger" data-reveal>
+      <div class="cost-card glass">
+        <div class="cost-icon">🎫</div>
+        <div class="cost-label">Concert Ticket</div>
+        <div class="cost-amount text-glow">$300</div>
+        <div class="progress-bar mt-12"><div class="progress-fill" data-width="10%"    style="width:0%;"></div></div>
+      </div>
+      <div class="cost-card glass">
+        <div class="cost-icon">✈️</div>
+        <div class="cost-label">Flights</div>
+        <div class="cost-amount text-glow">$800</div>
+        <div class="progress-bar mt-12"><div class="progress-fill" data-width="26.7%"  style="width:0%;"></div></div>
+      </div>
+      <div class="cost-card glass">
+        <div class="cost-icon">🏨</div>
+        <div class="cost-label">Hotel</div>
+        <div class="cost-amount text-glow">$600</div>
+        <div class="progress-bar mt-12"><div class="progress-fill" data-width="20%"    style="width:0%;"></div></div>
+      </div>
+      <div class="cost-card glass">
+        <div class="cost-icon">🍜</div>
+        <div class="cost-label">Food &amp; Dining</div>
+        <div class="cost-amount text-glow">$300</div>
+        <div class="progress-bar mt-12"><div class="progress-fill" data-width="10%"    style="width:0%;"></div></div>
+      </div>
+      <div class="cost-card glass">
+        <div class="cost-icon">🚇</div>
+        <div class="cost-label">Transport</div>
+        <div class="cost-amount text-glow">$200</div>
+        <div class="progress-bar mt-12"><div class="progress-fill" data-width="6.7%"   style="width:0%;"></div></div>
+      </div>
+      <div class="cost-card glass">
+        <div class="cost-icon">🎽</div>
+        <div class="cost-label">Official Merch</div>
+        <div class="cost-amount text-glow">$200</div>
+        <div class="progress-bar mt-12"><div class="progress-fill" data-width="6.7%"   style="width:0%;"></div></div>
+      </div>
+      <div class="cost-card glass cost-total">
+        <div class="cost-icon">🛡️</div>
+        <div class="cost-label">Emergency Buffer</div>
+        <div class="cost-amount text-billie">$600</div>
+        <div class="progress-bar mt-12"><div class="progress-fill" data-width="20%" style="width:0%;background:var(--billie);"></div></div>
+      </div>
+      <div class="cost-card glass cost-total cost-grand">
+        <div class="cost-icon">🎯</div>
+        <div class="cost-label">Total Goal</div>
+        <div class="cost-amount" style="font-size:2rem;background:linear-gradient(135deg,var(--glow),var(--billie));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">$3,000</div>
+      </div>
+    </div>
+
+    <div class="text-center mt-48" data-reveal>
+      <a href="savings.html" class="btn btn-primary" style="font-size:1rem;padding:16px 36px;">
+        Start Saving Now →
+      </a>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="js/audio.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/savings.js"></script>
+<script src="js/app.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
